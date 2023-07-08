@@ -6,6 +6,7 @@ public class GotoMouse : MonoBehaviour
 
     public float speed = 1.5f;
     private Vector3 target;
+    public Animator animator;
 
     Vector3 source_pos;
 
@@ -13,7 +14,7 @@ public class GotoMouse : MonoBehaviour
     {
         target = transform.position;
     }
-
+     
 
     void Update()
     {
@@ -39,8 +40,21 @@ public class GotoMouse : MonoBehaviour
             Camera.main.transform.position = target_pos;
         }
 
+        check_attack_click();
+
+
        
     }
 
+    void check_attack_click()
+    {
+        if (Input.GetKey(KeyCode.Q))
+        {
+            animator.SetBool("attack_animation", true);
+        } else
+        {
+            animator.SetBool("attack_animation", false);
+        }
+    }
        
 }
