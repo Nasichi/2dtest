@@ -1,7 +1,7 @@
 # Game ideas
 This markdown file outlines the rough ideas i have for my game :)
 
-![Sketch](sketch.png)
+![Sketch](docs/sketch.png)
 
 ## Rough sketch
 - Roguelite
@@ -14,7 +14,7 @@ This markdown file outlines the rough ideas i have for my game :)
 
 ## The city
 
-![city](city.png)
+![city](docs/city.png)
 - The city is the place where the player respawns, improves his items and also the city itself
 
 ### The currency farm
@@ -38,14 +38,14 @@ This markdown file outlines the rough ideas i have for my game :)
 
 ### The biomes
 
-![biomes](biomes.png)
+![biomes](docs/biomes.png)
 - Different biomes exist
 - The type of biome influences the characteristics of the enemies (not yet really defined)
 - Dunno, maybe grass/forest, ice, desert/rock, lava/stone?
 
 ## The player
 
-![player](player_sketch.png)
+![player](docs/player_sketch.png)
 - The player can gain levels by killing monsters
 - Level-up increases some stats of the player
 - If the player dies, his level gets reset to 0 again
