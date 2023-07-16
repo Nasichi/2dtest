@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class EnemySpawnHandler : MonoBehaviour
 {
-    public int max_enemies = 3;
+    public int max_enemies = 20;
     public int current_enemies = 0;
     private float time = 0.0f;
     public float spawn_check_period = 2f;
@@ -51,8 +51,10 @@ public class EnemySpawnHandler : MonoBehaviour
     void spawn_new_enemy()
     {
         Debug.Log("Spawning new enemy, Nr: " + (current_enemies+1).ToString());
-        current_enemies += 1;
+        add_enemy_counter(1);
+
         GameObject enemy_object = Instantiate(sprite_prefab);
+        enemy_object.tag = "Enemy";
 
         Vector2 enemy_dir = calc_rand_enemy_spawn_position();
         GameObject player_object = GameObject.FindGameObjectWithTag("Player");
@@ -63,7 +65,18 @@ public class EnemySpawnHandler : MonoBehaviour
         bc.isTrigger = true;
 
         enemy_object.AddComponent<MyCollisionDetection>();
+        enemy_object.AddComponent<EnemyMovementScript>();
 
         enemy_object.SetActive(true);
+    }
+
+    public void add_enemy_counter(int num)
+    {
+        current_enemies += num;
+    }
+
+    public void subtract_enemy_counter(int num)
+    {
+        current_enemies -= num;
     }
 }
