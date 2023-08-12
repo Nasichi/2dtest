@@ -66,6 +66,7 @@ public class EnemySpawnHandler : MonoBehaviour
 
         enemy_object.AddComponent<MyCollisionDetection>();
         enemy_object.AddComponent<EnemyMovementScript>();
+        enemy_object.AddComponent<Enemy>();
 
         enemy_object.SetActive(true);
     }

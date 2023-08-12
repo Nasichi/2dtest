@@ -17,14 +17,15 @@ class Utils
     /// <returns>Quaternion</returns>
     public static Quaternion rotate_to_target(Vector3 source, Vector3 target)
     {
+        Vector3 temp;
         // source: https://discussions.unity.com/t/rotate-object-weapon-towards-mouse-cursor-2d/1172
         // TODO where does the z. come from?
-        source.z = 5.23f;
-        source.x = source.x - target.x;
-        source.y = source.y - target.y;
+        temp.z = 5.23f;
+        temp.x = source.x - target.x;
+        temp.y = source.y - target.y;
 
         // TODO creating new float here may be inefficient?
-        float angle = Mathf.Atan2(source.y, source.x) * Mathf.Rad2Deg;
+        float angle = Mathf.Atan2(temp.y, temp.x) * Mathf.Rad2Deg;
         return Quaternion.Euler(0, 0, angle);
     }
 }

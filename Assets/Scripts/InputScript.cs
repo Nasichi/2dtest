@@ -1,18 +1,23 @@
 using UnityEngine;
 using System.Collections;
 
-public class GotoMouse : MonoBehaviour
+public class InputScript : MonoBehaviour
 {
 
     public float speed = 1.5f;
-    private Vector3 target;
+    private Vector3 player_target;
+    private Vector3 weapon_target;
+
     public Animator animator;
 
     Vector3 source_pos;
 
+    public GameObject weapon;
+
     void Start()
     {
-        target = transform.position;
+        player_target = transform.position;
+
     }
      
 
@@ -20,16 +25,20 @@ public class GotoMouse : MonoBehaviour
     {
         if (Input.GetMouseButton(1))
         {
-            target = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            target.z = transform.position.z;
+            player_target = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            player_target.z = transform.position.z;
 
             // rotate the player towards the click
             source_pos = gameObject.transform.position;
-            transform.rotation = Utils.rotate_to_target(source_pos, target);
+            transform.rotation = Utils.rotate_to_target(source_pos, player_target);
         }
 
-        // Move the player towards the target, even if we stop clicking
-        transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+        if (!animator.GetBool("attack_animation"))
+        {
+            // Move the player towards the target, even if we stop clicking
+            transform.position = Vector3.MoveTowards(transform.position, player_target, speed * Time.deltaTime);
+        }
+
 
 
         // Center the camera on the player 
@@ -50,11 +59,18 @@ public class GotoMouse : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.Q))
         {
+            Vector3 weapon_source_position = weapon.transform.position;
+            weapon_target = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            weapon_target.z = weapon.transform.position.z;
+            weapon.transform.rotation = Utils.rotate_to_target(weapon_source_position, weapon_target);
+
             animator.SetBool("attack_animation", true);
         } else
         {
             animator.SetBool("attack_animation", false);
         }
+
+
     }
        
 }
